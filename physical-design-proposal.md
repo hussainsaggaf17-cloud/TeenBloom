@@ -1,0 +1,1 @@
+JARV-E explores whether a dedicated physical AI companion can make visual, voice-based assistance more accessible and engaging during hands-on work. By bringing a camera, expressive status display and projector together on a desk, it aims to keep guidance visible in the workspace and make it easier to interact without constantly returning to a laptop.
