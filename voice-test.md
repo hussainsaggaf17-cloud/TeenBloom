@@ -10,10 +10,14 @@
 Run the Windows baseline from the repository root. It uses the laptop's installed speech voice.
 
 ```powershell
-powershell.exe -NoProfile -File .\voice-test.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\voice-test.ps1
 ```
 
 This script tests text-to-speech playback. The microphone, local AI response and ESP32 reactions are planned for later integration.
+
+If the Windows speech engine cannot load a voice, paste these same lines into the chosen voice provider and play the result through the speaker:
+
+> JARV-E online. Ready to help. Place the resistor on the breadboard. Then connect the long leg of the L E D to the resistor. Say next when you are ready to continue.
 
 ## Results
 
