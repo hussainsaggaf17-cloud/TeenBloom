@@ -32,14 +32,9 @@ The [hardware folder](hardware/) contains the editable FreeCAD assembly, STEP ex
 
 ## Wiring diagram
 
-```mermaid
-flowchart LR
-  D2["Uno D2 · internal pull-up"] --- SW["Normally open push button"] --- GND["Uno GND"]
-  UNO["Arduino Uno"] <-->|USB data and power| J["Jetson Orin Nano"]
-  CAM["USB camera"] -->|USB| J
-  J -->|Display connection| SCREEN["Portable display"]
-  PSU["Jetson power adapter"] --> J
-```
+![Arduino Uno and breadboard push-button reference](hardware/button-wiring-reference.png)
+
+Reference illustration. For the TeenBloom firmware, connect the button between D2 and GND using the internal pull-up.
 
 ## What I changed and learned
 
