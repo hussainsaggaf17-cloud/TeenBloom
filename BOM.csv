@@ -1,12 +1,4 @@
-﻿item,quantity,estimated_cost_rm,already_owned,source_url,notes
-HY300 Pro projector,1,250.00,no,https://shopee.com.my/HY300-PRO-Smart-Mini-Cinema-Projector-%E6%8A%95%E5%BD%B1%E4%BB%AA-Android13-Wifi-6-LCD-Bluetooth5.2-Support-4K-Full-HD-2-16G-i.495878299.40802039189,Candidate RM218.88; Magcubic branding and variant unconfirmed; allowance RM250
-ESP32 basic IoT kit with OLED,1 set,51.90,no,https://www.gie.com.my/shop.php?action=wireless/wifi/iot_esp32_basic,"Kit includes ESP32, OLED, breadboard, buttons, jumper wires; Shopee alternative in draft-bom.md"
-Servo and mounting hardware,1 set,20.00,no,https://shopee.com.my/Servo-Motor-%28-SG90-%29-180%C2%B0C-%28-511003074-%29-i.277381089.8585831400,Candidate servo RM10; allowance includes mounts; verify torque
-Servo power supply and components,1 set,40.00,no,https://shopee.com.my/5V-2A-UK-3-Pin-USB-Power-Adapter-Micro-USB-Cable-Type-C-Adapter-i.43100932.28478065505,Candidate adapter price unverified; confirm electrical compatibility
-USB webcam,1,60.00,no,https://shopee.com.my/1080P-USB-Webcam-with-Microphone-for-PC-Laptop-Supports-Online-Classes-Kamera-Web-USB-1080P-dengan-Mikrofon-untuk-PC-Laptop-Menyokong-Kelas-Dalam-Talian-i.188678203.47153237994,Candidate may include microphone; quality and variant unverified
-Bluetooth speaker,1,0.00,yes,,Owned; model and reference link needed
-HDMI adapter,1,25.00,no,https://shopee.com.my/USB-Type-C-to-HDMI-Adapter-4K-USB-3.1-Plug-Play-for-Laptop-MacBook-Samsung-Monitor-TV-Penyesuai-USB-C-ke-HDMI-4K-USB-3.1-Palam-dan-Main-untuk-Laptop-MacBook-Samsung-Monitor-TV-i.188678203.54522304978,Candidate requires laptop USB-C video support; connection cable not budgeted
-"Filament, mounts, feet, fasteners",1 set,120.00,no,https://shopee.com.my/FULLJOY-PLA-Filament-3D-printing-material-1KG-1.75mm-i.1571653196.44114136977,"Filament candidate only; feet, mounts and fasteners separate; see draft BOM"
-Voice service one month,1,40.00,no,https://elevenlabs.io/pricing/api,"Planning allowance only; confirm plan, actual price, usage and funding eligibility"
-Laptop,1,0.00,yes,,Owned; use built-in microphone; model and source link needed
-3D printer,1,0.00,yes,,Owned; model and source link needed
+Item,Quantity,Reference URL,Notes
+NVIDIA Jetson Orin Nano kit,1 kit,https://my.cytron.io/c-nvidia-jetson-kits/p-nvidia-jetson-orin-nano-8gb-dev-kit,Owned - Cytron reference
+Arduino Uno kit with breadboard and push button,1 kit,https://my.cytron.io/p-starter-kit-for-arduino-uno,Owned - Cytron kit reference
+3D printing filament,50 g,https://store.bambulab.com/products/pla-basic,Representative filament link - printed on a Bambu Lab P2S

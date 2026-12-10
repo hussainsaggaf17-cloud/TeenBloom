@@ -1,33 +1,28 @@
-# JARV-E
+# TeenBloom
 
-JARV-E is a proposed desktop AI companion for people who learn, teach and build. It is inspired by Tony Stark’s J.A.R.V.I.S. and designed to give spoken guidance and show diagrams while someone works on a hands-on task.
+TeenBloom is a desk device for teenagers that brings a mood check-in, prayer and good deeds, study goals, and exercise logs into one routine. An Arduino Uno reads a physical push button and a Jetson Orin Nano runs the app. Entries stay in the browser on the device.
 
-![JARV-E concept with a projector in the base, fixed arm and nodding face](jarve-concept.png)
+![Illustrated TeenBloom project poster](TeenBloom-poster.png)
 
-*Concept render. The FreeCAD files show the current mechanical design.*
+## Try a check-in
 
-During a practical task, checking instructions can mean setting down a tool or looking away from the work. JARV-E is designed to bring a document camera, a projected visual and a visible assistant status display together at the desk. We want to test whether this makes guidance easier to follow than using a laptop alone.
+Press the button to open TeenBloom. Answer the mood question, record a prayer and a good deed, then choose **Study mode** to set a learning goal or **Sport mode** to enter reps or kilometres. Recent entries appear after saving. To try the interface on another computer, open `index.html` in a browser.
 
-## Prototype and demo
+## Build and run
 
-The laptop is planned to run the local AI, camera text recognition and speech software. The ESP32 is planned to control the OLED face, nodding servo and work light. A wall-powered projector sits inside the base. The printed arm stays fixed, and the OLED and camera housing pivots at its tip.
+See [the wiring diagram and setup instructions](SETUP.md) for the Arduino sketch, USB connection and Jetson launcher. The [bill of materials](BOM.csv) links the kits and printing material.
 
-The planned integrated demo uses a printed LED circuit instruction. JARV-E would read the page, explain a step aloud and project a prepared circuit diagram. The first voice test is a separate laptop-only milestone scheduled for December 4, 2026.
+![FreeCAD assembly preview](hardware/assembly.png)
 
-| Area | Status |
-| --- | --- |
-| Proposal and prototype scope | Documented |
-| FreeCAD base, arm and head | Preliminary models available |
-| Budget | RM840 estimate, including RM140 for shipping and contingency |
-| JARV-E voice test | Scheduled. Recording and results pending |
-| Integrated hardware and software demo | Planned |
+The [hardware folder](hardware/) contains the editable FreeCAD assembly, STEP export and printable 3MF. The [firmware](firmware/TeenBloomButton/TeenBloomButton.ino) reports button presses and releases to the [local bridge](button_bridge.py).
 
-## Project files
+## Wiring diagram
 
-- [Problem statement](problem-statement.md) and [case for the physical design](physical-design-proposal.md)
-- [Build and demo plan](project-plan.md)
-- [Draft bill of materials](draft-bom.md)
-- FreeCAD models for the [base](jarve-base-latest.FCStd), [lid and arm](jarve-lid-arm-latest.FCStd) and [head](jarve-head-latest.FCStd)
-- [Voice test instructions and results](voice-test.md)
-
-The CAD models share a common assembly coordinate system. Check actual component dimensions, cooling, fasteners and printer bed clearance before printing. The base footprint is 220 × 220 mm. The user supplies the laptop, printer and Bluetooth speaker.
+```mermaid
+flowchart LR
+  D2["Uno D2 · internal pull-up"] --- SW["Normally open push button"] --- GND["Uno GND"]
+  UNO["Arduino Uno"] <-->|USB data and power| J["Jetson Orin Nano"]
+  CAM["USB camera"] -->|USB| J
+  J -->|Display connection| SCREEN["Portable display"]
+  PSU["Jetson power adapter"] --> J
+```

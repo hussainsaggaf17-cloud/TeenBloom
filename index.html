@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TeenBloom</title><style>
+:root{font-family:system-ui,sans-serif;color:#1c2b28;background:#f2f6ef}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1060px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;font-size:1.5rem;color:#236a50}.date{color:#536961}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.04em;margin:42px 0 10px}h2{font-size:1.35rem;margin:0 0 14px}.intro{color:#586b62;font-size:1.1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:28px 0}.card{background:#fff;border:1px solid #dce8df;border-radius:20px;padding:24px;box-shadow:0 5px 18px #274d3510}.wide{grid-column:1/-1}.tag{color:#297050;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700}.card p{color:#607269}.actions{display:flex;gap:8px;flex-wrap:wrap}button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;background:#286e53;color:white;font-weight:650}button.secondary{background:#e9f2ec;color:#245a44}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1b557;outline-offset:2px}input,select{width:100%;padding:12px;border:1px solid #c7d9cd;border-radius:10px;background:white;margin:6px 0 12px}label{display:block;font-weight:600;font-size:.9rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.entry{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #edf2ed;padding:12px 0}.entry small{color:#718078}.entry button{padding:5px 9px}.empty{color:#718078}.message{min-height:1.3em;color:#216848;font-weight:600}footer{color:#697d70;font-size:.85rem;padding:10px 0 24px}@media(max-width:600px){.wrap{padding:16px}h1{margin-top:30px}.row{grid-template-columns:1fr}}
+</style></head><body><main class="wrap"><header class="top"><div class="brand">✿ TeenBloom</div><div class="date" id="today"></div></header><h1>Grow at your own pace.</h1><p class="intro">A little space for movement, learning and checking in.</p><div class="grid">
+<section class="card"><div class="tag">Check in</div><h2>How are you feeling?</h2><p>Are you feeling happy right now?</p><div class="actions"><button data-mood="Happy">Yes, happy</button><button class="secondary" data-mood="Not happy">Not right now</button></div><p id="moodMessage" class="message" aria-live="polite"></p></section>
+<section class="card"><div class="tag">Move</div><h2>Log your activity</h2><form id="sportForm"><label for="activity">What did you do?</label><select id="activity"><option>Squats</option><option>Push-ups</option><option>Running</option><option>Walking</option><option>Other exercise</option></select><label for="amount" id="amountLabel">How many reps?</label><input id="amount" type="number" min="0" step="any" required placeholder="Enter a number"><button>Save activity</button><p id="sportMessage" class="message" aria-live="polite"></p></form></section>
+<section class="card"><div class="tag">Learn</div><h2>Study time</h2><p>Choose one small thing to work on.</p><form id="studyForm"><label for="study">What are you studying?</label><input id="study" required maxlength="120" placeholder="e.g. Algebra"><button>Save study goal</button><p id="studyMessage" class="message" aria-live="polite"></p></form></section>
+<section class="card"><div class="tag">Daily routine</div><h2>Good deeds and prayer</h2><p>Which prayer and good deed would you like to record?</p><form id="routineForm"><label for="routine">What would you like to record?</label><select id="routine" required><option value="">Choose a prayer</option><option>No prayer yet</option><option>Fajr</option><option>Dhuhr</option><option>Asr</option><option>Maghrib</option><option>Isha</option></select><label for="deed">What good deed did you do?</label><input id="deed" required maxlength="180"><button>Continue to modes</button><p id="routineMessage" class="message" aria-live="polite"></p></form></section>
+<section class="card wide"><div class="tag">Your activity</div><h2>Recent entries</h2><div id="history"></div></section></div><footer>Entries are stored in this browser on this device.</footer></main><script>
+const key='teenbloom.entries.v1'; let entries=[];try{const value=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(value))entries=value}catch(e){}const $=id=>document.getElementById(id);$('today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long'}).format(new Date());function persist(entry){const next=[{...entry,id:crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2),at:new Date().toISOString()},...entries];try{localStorage.setItem(key,JSON.stringify(next));entries=next;render();return true}catch(e){alert('Could not save on this device. Check your browser storage settings.');return false}}function render(){const box=$('history');box.replaceChildren();if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='Your entries will appear here.';box.append(p);return}entries.slice(0,50).forEach(entry=>{const row=document.createElement('div');row.className='entry';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=entry.text;const date=document.createElement('small');date.textContent=' · '+new Date(entry.at).toLocaleString();info.append(title,date);const del=document.createElement('button');del.className='secondary';del.textContent='Remove';del.setAttribute('aria-label','Remove '+entry.text);del.onclick=()=>{const next=entries.filter(item=>item.id!==entry.id);try{localStorage.setItem(key,JSON.stringify(next));entries=next;render()}catch(e){alert('Could not save this change.')}};row.append(info,del);box.append(row)})}document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{let happy=b.dataset.mood==='Happy';if(persist({text:'Mood · '+b.dataset.mood}))$('moodMessage').textContent=happy?'Glad to hear that!':'Thanks for checking in. Take things one step at a time.'});function units(){const distance=['Running','Walking'].includes($('activity').value);$('amountLabel').textContent=distance?'How many kilometres?':'How many reps?';$('amount').step=distance?'0.01':'1'}$('activity').onchange=units;$('sportForm').onsubmit=e=>{e.preventDefault();const value=Number($('amount').value),distance=['Running','Walking'].includes($('activity').value);if(!Number.isFinite(value)||value<0||(!distance&&!Number.isInteger(value))){$('sportMessage').textContent='Please enter a valid '+(distance?'distance.':'whole number of reps.');return}if(persist({text:$('activity').value+' · '+value+(distance?' km':' reps')})){$('sportMessage').textContent='Activity saved.';$('amount').value=''}};$('studyForm').onsubmit=e=>{e.preventDefault();let value=$('study').value.trim();if(value&&persist({text:'Study · '+value})){$('study').value='';$('studyMessage').textContent='Study goal saved.'}};$('routineForm').onsubmit=e=>{e.preventDefault();if(persist({text:'Routine · '+$('routine').value}))$('routineMessage').textContent='Saved.'};render();
+</script><style>[hidden]{display:none!important}.grid{display:block;max-width:650px;margin:8vh auto}.card{padding:clamp(24px,5vw,54px)}.card h2{font-size:clamp(1.8rem,5vw,3rem)}.slide{animation:arrive .38s ease-out}@keyframes arrive{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.slide{animation:none}}</style>
+<script>
+const cards = Array.from(document.querySelectorAll('.grid > section'));
+const [mood, sport, study, routine, historyCard] = cards;
+const grid = document.querySelector('.grid');
+document.querySelector('h1').hidden = true;
+document.querySelector('.intro').hidden = true;
+const welcome = document.createElement('section');
+welcome.className = 'card';
+welcome.innerHTML = '<div class="tag">TeenBloom</div><h2>Hello, Amer</h2><div class="actions"><button id="begin">Push to talk</button><button id="studyMode" class="secondary">Study mode</button><button id="sportMode" class="secondary">Sport mode</button></div>';
+grid.prepend(welcome);
+const menu = document.createElement('section');
+menu.className = 'card';
+menu.innerHTML = '<h2>What would you like to do, Amer?</h2><div class="actions"></div>';
+menu.querySelector('.actions').append($('studyMode'), $('sportMode'));
+grid.append(menu);
+const screens = [welcome,mood,routine,menu,study,sport,historyCard];
+mood.querySelector('h2').textContent = 'How are you feeling today, Amer?';
+study.querySelector('h2').textContent = 'What do you want to learn today?';
+historyCard.insertAdjacentHTML('beforeend','<div class="actions"><button id="backToModes">Back to modes</button><button class="secondary" id="again">Start another check-in</button></div>');
+let current = 0;
+let transitioning = false;
+let singleMode = false;
+document.getElementById("backToModes").onclick = () => showStep(screens.indexOf(menu));
+function openMode(card) {
+ singleMode = true;
+ showStep(screens.indexOf(card));
+}
+$("studyMode").onclick = () => openMode(study);
+$("sportMode").onclick = () => openMode(sport);
+function showStep(index) {
+ current = index;
+ screens.forEach((card,i) => { card.hidden = i !== index; });
+ const card = screens[index];
+ card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide');
+ const heading = card.querySelector('h2'); heading.tabIndex = -1; heading.focus();
+}
+async function nextStep() {
+ if (transitioning || current >= screens.length-1) return;
+ transitioning = true;
+ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  await screens[current].animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-60px)',opacity:0}],{duration:230}).finished;
+ }
+ showStep(singleMode ? screens.length-1 : current+1); singleMode = false; transitioning = false;
+}
+$('begin').onclick = nextStep;
+window.addEventListener('keydown',e=>{
+ if(current===0 && !e.repeat && (e.code==='Space'||e.code==='Enter')){e.preventDefault();nextStep();}
+});
+window.addEventListener('teenbloom:push-to-talk',()=>{if(current===0)nextStep();});
+$('again').onclick=()=>{document.querySelectorAll('.message').forEach(el=>el.textContent='');showStep(0);};
+for(const button of mood.querySelectorAll('[data-mood]')){
+ const save = button.onclick;
+ button.onclick=()=>{if(transitioning)return;const before=entries;save();if(entries!==before)nextStep();};
+}
+for(const form of [study.querySelector('form'),sport.querySelector('form')]){
+ const save=form.onsubmit;
+ form.onsubmit=e=>{e.preventDefault();if(transitioning)return;const before=entries;save(e);if(entries!==before)nextStep();};
+}
+$('routineForm').onsubmit=e=>{
+ e.preventDefault();if(transitioning)return;
+ const deed=$('deed').value.trim();
+ if(!deed){$('routineMessage').textContent='Enter your good deed to continue.';return;}
+ if(persist({text:'Prayer · '+$('routine').value+' / Good deed · '+deed})){
+  $('routineForm').reset();nextStep();
+ }
+};
+units();showStep(0);
+</script><script>
+if (location.protocol === 'http:' && location.port === '8765') {
+  let lastPress = 0;
+  let held = false;
+  async function pollButton() {
+    try {
+      const response = await fetch('/button', {cache: 'no-store'});
+      if (!response.ok) throw new Error('Bridge unavailable');
+      const state = await response.json();
+      if (state.press > lastPress) {
+        window.dispatchEvent(new Event('teenbloom:push-to-talk'));
+      }
+      if (state.held !== held) {
+        window.dispatchEvent(new Event(state.held ? 'teenbloom:ptt-down' : 'teenbloom:ptt-up'));
+      }
+      held = state.held;
+      lastPress = state.press;
+    } catch {
+      // Resume polling when the local bridge is available again.
+    } finally {
+      setTimeout(pollButton, 100);
+    }
+  }
+  pollButton();
+}
+</script></body></html>
+
+
+
+
+
