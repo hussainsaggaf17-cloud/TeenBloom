@@ -1,7 +1,6 @@
 # TeenBloom
 
 <!-- Writing guide: replace each bracketed prompt with your own words, then delete this comment. -->
-
 [Introduce TeenBloom in your own words. Who did you build it for, and what can they do when they press the button? The paragraph below is a technical reference you can edit.]
 
 TeenBloom is a desk device for teenagers that brings a mood check-in, prayer and good deeds, study goals, and exercise logs into one routine. An Arduino Uno reads a physical push button and a Jetson Orin Nano runs the app. Entries stay in the browser on the device.
