@@ -1,6 +1,20 @@
 # TeenBloom
 
+<!-- Writing guide: replace each bracketed prompt with your own words, then delete this comment. -->
+
+[Introduce TeenBloom in your own words. Who did you build it for, and what can they do when they press the button? The paragraph below is a technical reference you can edit.]
+
 TeenBloom is a desk device for teenagers that brings a mood check-in, prayer and good deeds, study goals, and exercise logs into one routine. An Arduino Uno reads a physical push button and a Jetson Orin Nano runs the app. Entries stay in the browser on the device.
+
+## See the finished build
+
+[Upload your final photo here. Add a caption pointing out the button, Jetson, and display.]
+
+[Paste your public demo video link here. If useful, include the timestamp where the button opens the app.]
+
+## Why I made TeenBloom
+
+[Describe one moment from your own routine that gave you the idea. Why did you want these activities together? Why put a physical button on your desk?]
 
 ![Illustrated TeenBloom project poster](TeenBloom-poster.png)
 
@@ -26,3 +40,11 @@ flowchart LR
   J -->|Display connection| SCREEN["Portable display"]
   PSU["Jetson power adapter"] --> J
 ```
+
+## What I changed and learned
+
+[Pick one real design decision, such as the position of the camera or the width of the printed rim. What did you notice, what did you change, and what happened when you tried it?]
+
+## Why I want to go to Maker Faire Shenzhen
+
+[Write one short paragraph in your own words. What would you show visitors? What would you like to learn from another maker? If you have checked that your passport is valid, you can mention that briefly. Finish with one idea you would bring home. Keep travel document numbers and photos private.]
