@@ -10,7 +10,7 @@ TeenBloom is a desk device for teenagers that brings a mood check-in, prayer and
 
 [Upload your final photo here. Add a caption pointing out the button, Jetson, and display.]
 
-[Paste your public demo video link here. If useful, include the timestamp where the button opens the app.]
+[Download the final TeenBloom demo (MP4, 239 MB)](https://github.com/hussainsaggaf17-cloud/TeenBloom/releases/download/build-demo/TeenBloom-demo.mp4)
 
 ## Why I made TeenBloom
 
